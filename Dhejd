@@ -1,0 +1,32 @@
+local player = game.Players.LocalPlayer
+local runService = game:GetService("RunService")
+local noclip = false
+
+-- Interface
+local screenGui = Instance.new("ScreenGui", game.CoreGui)
+local button = Instance.new("TextButton", screenGui)
+button.Size = UDim2.new(0, 150, 0, 50)
+button.Position = UDim2.new(0.5, -75, 0.1, 0)
+button.Text = "Noclip: OFF"
+button.BackgroundColor3 = Color3.fromRGB(200, 0, 0)
+button.Draggable = true
+
+button.MouseButton1Click:Connect(function()
+    noclip = not noclip
+    button.Text = noclip and "Noclip: ON" or "Noclip: OFF"
+    button.BackgroundColor3 = noclip and Color3.fromRGB(0, 200, 0) or Color3.fromRGB(200, 0, 0)
+end)
+
+-- Boucle améliorée
+runService.Stepped:Connect(function()
+    if noclip then
+        local char = player.Character
+        if char then
+            for _, part in pairs(char:GetDescendants()) do
+                if part:IsA("BasePart") and part.Name ~= "HumanoidRootPart" then
+                    part.CanCollide = false
+                end
+            end
+        end
+    end
+end)
